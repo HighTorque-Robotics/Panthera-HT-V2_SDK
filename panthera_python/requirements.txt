@@ -1,0 +1,29 @@
+# Panthera-HT 高层库（Panthera_lib）的依赖
+#
+# 说明：
+# - hightorque_robot whl 包只包含底层电机控制 SDK
+# - 使用 Panthera_lib 高层封装时需要安装这些额外依赖
+#
+# 安装方法:
+#   pip install -r requirements.txt
+
+# 必需依赖
+numpy>=1.19.0,<2.0       # hightorque_robot 当前不兼容 NumPy 2.x
+pyyaml>=6.0,<7.0         # YAML 配置文件解析（6.0+ 支持 Python 3.12+）
+pin>=2.6.0               # 机器人动力学库（注意：是 'pin'，不是 'pinocchio'）
+scipy>=1.9.0             # 科学计算库（用于旋转插值等）
+matplotlib>=3.5.0        # 3_sin_trajectory_control_with_plot.py 轨迹绘图示例
+pynput>=1.7.6            # 7_keyboard_*.py 键盘遥操示例
+
+# 注意事项:
+# 1. 先安装 hightorque_robot whl 包
+# 2. 如果不使用 Panthera_lib，只需安装 whl 包即可
+# 3. 建议在 conda 环境中安装，Python 版本 3.8-3.14
+# 4. 避免与 ROS 环境冲突，建议使用独立的 conda 环境
+
+# VR 速度级 QP 逆运动学（使用 OSQP 1.x API）
+osqp>=1.1.0,<2.0
+
+# 可选依赖（按需安装，缺少时仅相关示例 / GUI 不可用）
+PyQt5>=5.15.0            # 5_trajectory_gui.py 轨迹界面、Quest_controller_stream 界面、GUI 测试
+evdev>=1.7.0; sys_platform == "linux"   # 7_gamepad_cartesian_vel_control.py 手柄遥操（仅 Linux，编译需 python3-dev）
